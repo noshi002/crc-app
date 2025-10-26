@@ -1,0 +1,197 @@
+:root {
+  --bg: #0b1220;
+  --panel: #121a2b;
+  --text: #e9edf5;
+  --muted: #9fb0c9;
+  --accent: #6ea8ff;
+  --accent-2: #9ef0a1;
+  --danger: #ff6b6b;
+  --ring: #29406c;
+  --card-radius: 16px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+header h1 { margin: 6px 0 0; }
+.sub { margin-top: 8px; color: var(--muted); }
+
+/* tabs */
+/* top tabs removed in favor of bottom tabs */
+
+/* views */
+.view { margin-top: 10px; }
+.hidden { display: none; }
+
+/* app logo removed */
+
+/* dramatic baseline results */
+.dramatic {
+  background: linear-gradient(135deg, #1a2b3d 0%, #2d4a6b 100%);
+  border: 2px solid var(--accent);
+  box-shadow: 0 20px 40px rgba(110, 168, 255, 0.3);
+  animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.results-header h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  background: linear-gradient(45deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--bg);
+  box-shadow: 0 10px 30px rgba(110, 168, 255, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.score-label {
+  font-size: 18px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.interpretation {
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(15, 23, 40, 0.8);
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+.interpretation-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--text);
+}
+
+/* textarea styling */
+textarea {
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  padding: 10px 12px;
+  background: #0f1728;
+  color: var(--text);
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(110,168,255,0.2);
+}
+
+/* grid removed; each view is single-column */
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--ring);
+  border-radius: var(--card-radius);
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 700px) { .form { grid-template-columns: 1fr; } }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+input, select, button {
+  border-radius: 12px;
+  border: 1px solid var(--ring);
+  padding: 10px 12px;
+  background: #0f1728;
+  color: var(--text);
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(110,168,255,0.2); }
+
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+button { cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+button.ghost { background: transparent; }
+button.danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+
+.flex { display: flex; align-items: center; gap: 10px; }
+.spacer { flex: 1; }
+
+.highlight { margin-top: 10px; padding: 10px; border-radius: 12px; background: #0d1a2f; color: var(--accent-2); }
+.muted { color: var(--muted); }
+
+.stats { margin-top: 12px; color: var(--muted); font-size: 14px; }
+footer { padding-bottom: 40px; }
+
+/* bottom navigation */
+.bottom-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: rgba(10, 16, 30, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--ring);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  z-index: 1000;
+}
+.bottom-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  height: 100%;
+}
+.bottom-tabs a .icon { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
+.bottom-tabs a .label { font-size: 12px; }
+.bottom-tabs a.active { color: var(--text); }
+.bottom-tabs a svg { width: 24px; height: 24px; opacity: 0.8; }
+.bottom-tabs a.active svg { opacity: 1; }
+
+/* add bottom padding so content is not hidden behind nav */
+main.container { padding-bottom: 90px; }
